@@ -1,4 +1,34 @@
 body {
   font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
   padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.users-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.user-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-card img {
+  border-radius: 50%;
+}
+
+.user-card a {
+  color: #0969da;
 }
