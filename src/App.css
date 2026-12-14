@@ -6,7 +6,13 @@ body {
 }
 
 h1 {
+  color: #24292f;
   text-align: center;
+  font-size: 36px;
+}
+
+.user-card h3 {
+  color: #24292f;
 }
 
 .users-container {
