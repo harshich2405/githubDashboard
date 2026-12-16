@@ -1,15 +1,39 @@
 import { useState, useEffect, useRef } from "react";
 import UserCard from "./components/UserCard";
 import SearchBar from "./components/SearchBar";
+import Favorites from "./components/Favorites";
 import "./App.css";
 
 function App() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [favorites, setFavorites] = useState([]);
+
+  // Function to add a user to the favorites list, ensuring no duplicates are added. If the user is not already in the list, it adds them; otherwise, it leaves the list unchanged.
+  function addFavorite(user) {
+    setFavorites((prevFavorites) => {
+      //some() checks if the user is already in the favorites list by comparing their id. If the user is found, it returns the previous favorites list unchanged. If not, it adds the new user to the list.
+      const alreadyExists = prevFavorites.some(
+        (fav) => fav.id === user.id
+      );
+      //prevents duplicates and returns the prev favourite list 
+      if (alreadyExists) {
+        return prevFavorites;
+      }
+      //helps add new user to favourite list after checking if it already exists in the list. If not, it adds the new user to the list and returns the updated list.
+      return [...prevFavorites, user];
+    });
+  }
+
+  function removeFavorite(userId) {
+    setFavorites((prevFavorites) =>
+      prevFavorites.filter((fav) => fav.id !== userId)
+    );
+  }
+
 
   const controllerRef = useRef(null);
-
   async function fetchUsers(query = "") {
     //cancles the previous request if a new one is made before it completes.If a previous request is still active, we cancel it.
     if (controllerRef.current) {
@@ -102,6 +126,7 @@ function App() {
   return (
     <div>
       <h1>GitHub User Dashboard</h1>
+      <p>Favorites: {favorites.length}</p>
 
       <SearchBar onSearch={fetchUsers} />
 
@@ -125,8 +150,21 @@ function App() {
       <div className="users-container">
         {!loading &&
           users.map((user) => (
-            <UserCard key={user.id} user={user} />
+            <UserCard 
+              key={user.id} 
+              user={user}
+              onAddFavorite={addFavorite}
+              onRemoveFavorite={removeFavorite}
+              isFavorite={favorites.some((fav) => fav.id === user.id)}
+            /> // This line maps over the users array and renders a UserCard component for each user.
           ))}
+      </div>
+
+      <div>
+        <Favorites
+          favorites={favorites}
+          onRemoveFavorite={removeFavorite}
+        />
       </div>
     </div>
   );

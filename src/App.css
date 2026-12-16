@@ -106,3 +106,36 @@ h1 {
   max-width: 500px;
   text-align: center;
 }
+
+.favorite-btn {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 15px;
+  background-color: #0969da;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.favorite-btn:hover {
+  background-color: #0550ae;
+}
+
+.favorites-section {
+  margin-top: 50px;
+  padding: 25px;
+  background-color: #eaf2ff;
+  border-radius: 12px;
+}
+
+.favorites-section h2 {
+  text-align: center;
+  color: #24292f;
+  margin-bottom: 25px;
+}
+
+.favorites-section > p {
+  text-align: center;
+  color: #57606a;
+}
