@@ -1,16 +1,52 @@
-# React + Vite
+# GitHub User Dashboard
+A React application that fetches and displays GitHub users using the GitHub REST API.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Feature
+- Fetch and display GitHub users
+- Search GitHub accounts by username
+- Display loading spinner during API requests
+- Handle API and network errors
+- Add and remove favorite users
+- Prevent duplicate favorites
+- Automatically focus the search input
 
-Currently, two official plugins are available:
+## Technologies Used
+- React
+- JavaScript
+- Vite
+- CSS
+- Git and GitHub
+- GitHub REST API
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## React Concepts Implemented
+- useState for state management
+- useEffect for API fetching and side effects
+- useRef for input autofocus and request tracking
+- Async/await and try/catch
+- Props for parent-to-child communication
+- Callback functions for child-to-parent communication
+- Conditional rendering
+- Array methods: map(), some(), filter()
 
-## React Compiler
+## API Endpoints
+Default GitHub users:
+https://api.github.com/users
+Search GitHub users:
+https://api.github.com/search/users?q=username
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation
+1. Clone the repository:
+   git clone https://github.com/harshich2405/githubDashboard.git
+2. Navigate into the project:
+   cd githubDashboard
+3. Install dependencies:
+   npm install
+4. Start the development server:
+   npm run dev
 
-## Expanding the Oxlint configuration
+## Notes
+- Favorites are stored in React state and reset when the page refreshes.
+- GitHub API rate limits may apply to unauthenticated requests.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Author
+Sai Harshitha
