@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 function SearchBar({ onSearch }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(""); 
 
   function handleSubmit(event) {
     event.preventDefault();
