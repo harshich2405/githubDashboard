@@ -67,3 +67,42 @@ h1 {
 .search-bar button:hover {
   background-color: #0550ae;
 }
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e5e7eb;
+  border-top: 4px solid #0969da;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-container p {
+  color: #24292f;
+  margin-top: 12px;
+}
+
+.error-message {
+  background-color: #ffebe9;
+  color: #cf222e;
+  border: 1px solid #ff8182;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin: 20px auto;
+  max-width: 500px;
+  text-align: center;
+}
