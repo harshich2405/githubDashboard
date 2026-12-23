@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useContext} from "react";
 import UserCard from "./components/UserCard";
 import SearchBar from "./components/SearchBar";
 import Favorites from "./components/Favorites";
+import ThemeToggle from "./components/ThemeToggle";
+import { ThemeContext } from "./context/ThemeContext";
 import "./App.css";
 
 function App() {
@@ -9,6 +11,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [favorites, setFavorites] = useState([]);
+  const { theme } = useContext(ThemeContext);
 
   // Function to add a user to the favorites list, ensuring no duplicates are added. If the user is not already in the list, it adds them; otherwise, it leaves the list unchanged.
   function addFavorite(user) {
@@ -124,8 +127,10 @@ function App() {
 
 
   return (
-    <div>
+    <div className="app" data-theme={theme}>
       <h1>GitHub User Dashboard</h1>
+      <ThemeToggle />
+
       <p>Favorites: {favorites.length}</p>
 
       <SearchBar onSearch={fetchUsers} />
