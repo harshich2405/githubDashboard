@@ -129,9 +129,11 @@ function App() {
   return (
     <div className="app" data-theme={theme}>
       <h1>GitHub User Dashboard</h1>
-      <ThemeToggle />
-
-      <p>Favorites: {favorites.length}</p>
+      
+      <div className="dashboard-controls">  
+        <ThemeToggle />
+        <p>Favorites: {favorites.length}</p>
+      </div>
 
       <SearchBar onSearch={fetchUsers} />
 
