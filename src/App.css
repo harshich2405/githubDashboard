@@ -244,3 +244,31 @@ body {
     padding: 16px;
   }
 }
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0 30px;
+}
+
+.navbar a {
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+.navbar a:hover {
+  background-color: var(--section-bg);
+}
+
+.navbar a.active {
+  background-color: #0969da;
+  color: white;
+  border-color: #0969da;
+}
