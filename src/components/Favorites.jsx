@@ -1,6 +1,12 @@
 import UserCard from "./UserCard";
+import { useFavoritesContext } from "../context/FavoritesContext";
 
-function Favorites({ favorites, onRemoveFavorite }) {
+function Favorites() {
+  const {
+    favorites,
+    removeFavorite,
+  } = useFavoritesContext();
+
   return (
     <section className="favorites-section">
       <h2>My Favorites ({favorites.length})</h2>
@@ -13,8 +19,8 @@ function Favorites({ favorites, onRemoveFavorite }) {
             <UserCard
               key={user.id}
               user={user}
-              isFavorite={true}
-              onRemoveFavorite={onRemoveFavorite}
+              favoriteMode="remove"
+              onRemoveFavorite={removeFavorite}
             />
           ))}
         </div>

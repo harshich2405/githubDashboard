@@ -1,4 +1,10 @@
-function UserCard({ user, onAddFavorite, onRemoveFavorite, isFavorite }) {
+function UserCard({
+  user,
+  isFavorite = false,
+  onAddFavorite,
+  onRemoveFavorite,
+  favoriteMode = "add",
+}) {
   return (
     <div className="user-card">
       <img
@@ -17,19 +23,24 @@ function UserCard({ user, onAddFavorite, onRemoveFavorite, isFavorite }) {
         View GitHub Profile
       </a>
 
-      <button
-        type="button"
-        className="favorite-btn"
-        onClick={() => {
-          if (isFavorite) {
-            onRemoveFavorite(user.id);
-          } else {
-            onAddFavorite(user);
-          }
-        }}
-      >
-        {isFavorite ? "Remove Favorite" : "Add to Favorites"}
-      </button> 
+      {favoriteMode === "add" ? (
+        <button
+          type="button"
+          className="favorite-btn"
+          disabled={isFavorite}
+          onClick={() => onAddFavorite(user)}
+        >
+          {isFavorite ? "Added to Favorites" : "Add to Favorites"}
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="favorite-btn"
+          onClick={() => onRemoveFavorite(user.id)}
+        >
+          Remove Favorite
+        </button>
+      )}
     </div>
   );
 }

@@ -1,18 +1,17 @@
 import { useState } from "react";
 import SearchBar from "../components/SearchBar";
 import UserCard from "../components/UserCard";
+import { useFavoritesContext } from "../context/FavoritesContext";
 
 function DashboardPage({
   users,
   loading,
   error,
   onSearch,
-  favorites,
-  onAddFavorite,
-  onRemoveFavorite,
 }) {
   // Track whether the user has submitted a search
   const [hasSearched, setHasSearched] = useState(false);
+  const {addFavorite, isFavorite, } = useFavoritesContext();
 
   // Handle search submission
   function handleSearch(query) {
@@ -55,11 +54,9 @@ function DashboardPage({
                 <UserCard
                   key={user.id}
                   user={user}
-                  onAddFavorite={onAddFavorite}
-                  onRemoveFavorite={onRemoveFavorite}
-                  isFavorite={favorites.some(
-                    (fav) => fav.id === user.id
-                  )}
+                  favoriteMode="add"
+                  onAddFavorite={addFavorite}
+                  isFavorite={isFavorite(user.id)}
                 />
               ))}
             </div>
