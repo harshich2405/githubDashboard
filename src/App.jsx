@@ -4,6 +4,7 @@ import DashboardPage from "./pages/DashboardPage";
 import UsersPage from "./pages/UsersPage";
 import FavoritesPage from "./pages/FavoritesPage";
 import useGitHubUsers from "./hooks/useGitHubUsers";
+import NotFoundPage from "./pages/NotFoundPage";
 import "./App.css";
 
 function App() {
@@ -54,6 +55,12 @@ function App() {
           element={<FavoritesPage />}
         />
       </Route>
+
+      <Route 
+        path="*" 
+        element={<NotFoundPage />} 
+      />
+      
     </Routes>
   );
 }
