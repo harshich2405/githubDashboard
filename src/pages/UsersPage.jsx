@@ -2,10 +2,19 @@ import UserCard from "../components/UserCard";
 
 function UsersPage({
   users,
+  loading,
+  error,
   favorites,
   onAddFavorite,
   onRemoveFavorite,
 }) {
+  if (loading) {
+    return <p>Loading GitHub users...</p>;
+  }
+
+  if (error) {
+    return <p role="alert">{error}</p>;
+  }
   return (
     <section>
       <h2>GitHub Users</h2>
