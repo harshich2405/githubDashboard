@@ -1,0 +1,25 @@
+.favorites-section {
+  margin-top: 50px;
+  padding: 25px;
+  background-color: var(--section-bg);
+  color: var(--text-color);
+  border-radius: 12px;
+}
+
+.favorites-section h2 {
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 25px;
+}
+
+.favorites-section > p {
+  text-align: center;
+  color: var(--text-color);
+}
+
+@media (max-width: 600px) {
+  .favorites-section {
+    padding: 16px;
+    margin-top: 25px;
+  }
+}

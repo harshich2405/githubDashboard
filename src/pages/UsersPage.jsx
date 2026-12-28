@@ -1,5 +1,6 @@
 import UserCard from "../components/UserCard";
 import { useFavoritesContext } from "../context/FavoritesContext";
+import "./UsersPage.css";
 
 function UsersPage({ users, loading, error }) {
   const {
@@ -16,7 +17,7 @@ function UsersPage({ users, loading, error }) {
   }
 
   return (
-    <section>
+    <section className="users-page">
       <h2>GitHub Users</h2>
 
       <div className="users-container">

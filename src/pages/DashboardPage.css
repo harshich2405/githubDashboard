@@ -1,0 +1,19 @@
+.dashboard-page {
+  width: 100%;
+}
+
+.dashboard-page h2 {
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 28px;
+}
+
+.dashboard-page > p {
+  text-align: center;
+  color: var(--text-color);
+  margin: 20px 0;
+}
+
+.dashboard-page .users-container {
+  margin-top: 30px;
+}
