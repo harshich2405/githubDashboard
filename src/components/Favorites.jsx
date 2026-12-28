@@ -1,5 +1,6 @@
 import UserCard from "./UserCard";
 import { useFavoritesContext } from "../context/FavoritesContext";
+import "./Favorites.css";
 
 function Favorites() {
   const {

@@ -1,6 +1,7 @@
 import SearchBar from "../components/SearchBar";
 import UserCard from "../components/UserCard";
 import { useFavoritesContext } from "../context/FavoritesContext";
+import "./DashboardPage.css";
 
 function DashboardPage({
   users,
@@ -17,7 +18,7 @@ function DashboardPage({
   } = useFavoritesContext();
 
   return (
-    <section>
+    <section className="dashboard-page">
       <h2>Search GitHub Users</h2>
 
       <SearchBar

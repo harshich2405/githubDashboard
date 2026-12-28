@@ -1,0 +1,59 @@
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+
+  padding: 24px;
+  min-width: 0;
+  text-align: center;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.user-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-card h3 {
+  color: var(--text-color);
+}
+
+.user-card a {
+  color: #0969da;
+}
+
+.favorite-btn {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 15px;
+  background-color: #0969da;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.favorite-btn:disabled {
+  background-color: #6e7781;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.favorite-btn:hover:not(:disabled) {
+  background-color: #0550ae;
+}

@@ -1,0 +1,38 @@
+.not-found-page {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-color, #24292f);
+}
+
+.not-found-page h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.not-found-page p {
+  margin-bottom: 30px;
+}
+
+.back-home-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #0969da;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.back-home-btn:hover {
+  background-color: #0550ae;
+}
+
+@media (max-width: 600px) {
+  .not-found-page {
+    padding: 50px 16px;
+  }
+
+  .not-found-page h2 {
+    font-size: 28px;
+  }
+}

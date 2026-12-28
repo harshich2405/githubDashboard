@@ -1,0 +1,63 @@
+.dashboard-header {
+  max-width: 1200px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.dashboard-header h1 {
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+/* Center the Dark Mode button */
+
+.theme-control {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.theme-control button {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.theme-control button:hover {
+  background-color: var(--section-bg);
+}
+
+/* Center navigation */
+
+.dashboard-header .navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.dashboard-main {
+  width: 100%;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .dashboard-header h1 {
+    font-size: 28px;
+  }
+
+  .dashboard-header .navbar {
+    gap: 8px;
+  }
+
+  .theme-control {
+    margin-bottom: 18px;
+  }
+}

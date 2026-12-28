@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import "./SearchBar.css";
 
 function SearchBar({ query, setQuery, onSearch }) {
   const inputRef = useRef(null);

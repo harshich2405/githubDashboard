@@ -1,3 +1,4 @@
+import "./UserCard.css";
 function UserCard({
   user,
   isFavorite = false,

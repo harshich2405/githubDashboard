@@ -1,0 +1,13 @@
+.users-page {
+  width: 100%;
+}
+
+.users-page h2 {
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 28px;
+}
+
+.users-page .users-container {
+  margin-top: 20px;
+}
