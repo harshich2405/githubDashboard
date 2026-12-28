@@ -1,4 +1,3 @@
-import { useState } from "react";
 import SearchBar from "../components/SearchBar";
 import UserCard from "../components/UserCard";
 import { useFavoritesContext } from "../context/FavoritesContext";
@@ -7,26 +6,26 @@ function DashboardPage({
   users,
   loading,
   error,
+  query,
+  setQuery,
+  hasSearched,
   onSearch,
 }) {
-  // Track whether the user has submitted a search
-  const [hasSearched, setHasSearched] = useState(false);
-  const {addFavorite, isFavorite, } = useFavoritesContext();
-
-  // Handle search submission
-  function handleSearch(query) {
-    setHasSearched(Boolean(query.trim()));
-    onSearch(query);
-  }
+  const {
+    addFavorite,
+    isFavorite,
+  } = useFavoritesContext();
 
   return (
     <section>
       <h2>Search GitHub Users</h2>
 
-      {/* Search input */}
-      <SearchBar onSearch={handleSearch} />
+      <SearchBar
+        query={query}
+        setQuery={setQuery}
+        onSearch={onSearch}
+      />
 
-      {/* Loading state */}
       {loading && (
         <div className="loading-container" role="status">
           <div className="spinner" aria-hidden="true"></div>
@@ -34,14 +33,12 @@ function DashboardPage({
         </div>
       )}
 
-      {/* Error state */}
       {error && (
         <div className="error-message" role="alert">
           <p>{error}</p>
         </div>
       )}
 
-      {/* Search results */}
       {!loading && !error && (
         <>
           {!hasSearched ? (

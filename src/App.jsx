@@ -10,6 +10,9 @@ function App() {
   const {
     users,
     searchResults,
+    query,
+    setQuery,
+    hasSearched,
     usersLoading,
     searchLoading,
     usersError,
@@ -27,6 +30,9 @@ function App() {
               users={searchResults}
               loading={searchLoading}
               error={searchError}
+              query={query}
+              setQuery={setQuery}
+              hasSearched={hasSearched}
               onSearch={searchUsers}
             />
           }
