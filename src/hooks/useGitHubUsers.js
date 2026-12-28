@@ -7,6 +7,10 @@ function useGitHubUsers() {
   // Search results
   const [searchResults, setSearchResults] = useState([]);
 
+  // Preserve search input and search status across routes
+  const [query, setQuery] = useState("");
+  const [hasSearched, setHasSearched] = useState(false);
+
   // Independent loading states
   const [usersLoading, setUsersLoading] = useState(false);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -15,7 +19,7 @@ function useGitHubUsers() {
   const [usersError, setUsersError] = useState("");
   const [searchError, setSearchError] = useState("");
 
-  // Separate controllers for default users and search requests
+  // Separate request controllers
   const usersControllerRef = useRef(null);
   const searchControllerRef = useRef(null);
 
@@ -45,7 +49,6 @@ function useGitHubUsers() {
 
       const data = await response.json();
 
-      // Ignore cancelled or outdated requests
       if (
         controller.signal.aborted ||
         usersControllerRef.current !== controller
@@ -55,7 +58,6 @@ function useGitHubUsers() {
 
       setUsers(data);
     } catch (error) {
-      // Ignore intentionally cancelled or outdated requests
       if (
         error.name === "AbortError" ||
         usersControllerRef.current !== controller
@@ -73,7 +75,6 @@ function useGitHubUsers() {
 
       setUsers([]);
     } finally {
-      // Only the latest request can update loading state
       if (usersControllerRef.current === controller) {
         usersControllerRef.current = null;
         setUsersLoading(false);
@@ -82,12 +83,18 @@ function useGitHubUsers() {
   }
 
   // Search GitHub users
-  async function searchUsers(query) {
-    // Handle empty or whitespace-only search queries
-    if (!query?.trim()) {
+  async function searchUsers(searchQuery) {
+    const trimmedQuery = searchQuery.trim();
+
+    // Preserve the submitted query
+    setQuery(searchQuery);
+
+    // Handle empty searches
+    if (!trimmedQuery) {
       searchControllerRef.current?.abort();
       searchControllerRef.current = null;
 
+      setHasSearched(false);
       setSearchResults([]);
       setSearchError("");
       setSearchLoading(false);
@@ -95,7 +102,9 @@ function useGitHubUsers() {
       return;
     }
 
-    // Cancel the previous search request
+    setHasSearched(true);
+
+    // Cancel previous search
     searchControllerRef.current?.abort();
 
     const controller = new AbortController();
@@ -106,7 +115,7 @@ function useGitHubUsers() {
 
     try {
       const response = await fetch(
-        `https://api.github.com/search/users?q=${encodeURIComponent(query.trim())}`,
+        `https://api.github.com/search/users?q=${encodeURIComponent(trimmedQuery)}`,
         {
           signal: controller.signal,
         }
@@ -132,7 +141,6 @@ function useGitHubUsers() {
 
       const data = await response.json();
 
-      // Ignore cancelled or outdated requests
       if (
         controller.signal.aborted ||
         searchControllerRef.current !== controller
@@ -142,7 +150,6 @@ function useGitHubUsers() {
 
       setSearchResults(data.items);
     } catch (error) {
-      // Ignore intentionally cancelled or outdated requests
       if (
         error.name === "AbortError" ||
         searchControllerRef.current !== controller
@@ -160,7 +167,6 @@ function useGitHubUsers() {
 
       setSearchResults([]);
     } finally {
-      // Only the latest request can update loading state
       if (searchControllerRef.current === controller) {
         searchControllerRef.current = null;
         setSearchLoading(false);
@@ -172,17 +178,18 @@ function useGitHubUsers() {
   useEffect(() => {
     fetchDefaultUsers();
 
-    // Cancel outstanding requests when the hook unmounts
     return () => {
       usersControllerRef.current?.abort();
       searchControllerRef.current?.abort();
     };
   }, []);
 
-  // Expose state and functions to components
   return {
     users,
     searchResults,
+    query,
+    setQuery,
+    hasSearched,
     usersLoading,
     searchLoading,
     usersError,

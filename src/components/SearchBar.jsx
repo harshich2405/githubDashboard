@@ -1,8 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
-function SearchBar({ onSearch }) {
-  const [query, setQuery] = useState("");
+function SearchBar({ query, setQuery, onSearch }) {
   const inputRef = useRef(null);
+
+  // Automatically focus the input when mounted
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
