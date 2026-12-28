@@ -1,13 +1,12 @@
 import UserCard from "../components/UserCard";
+import { useFavoritesContext } from "../context/FavoritesContext";
 
-function UsersPage({
-  users,
-  loading,
-  error,
-  favorites,
-  onAddFavorite,
-  onRemoveFavorite,
-}) {
+function UsersPage({ users, loading, error }) {
+  const {
+    addFavorite,
+    isFavorite,
+  } = useFavoritesContext();
+
   if (loading) {
     return <p>Loading GitHub users...</p>;
   }
@@ -15,6 +14,7 @@ function UsersPage({
   if (error) {
     return <p role="alert">{error}</p>;
   }
+
   return (
     <section>
       <h2>GitHub Users</h2>
@@ -24,11 +24,9 @@ function UsersPage({
           <UserCard
             key={user.id}
             user={user}
-            onAddFavorite={onAddFavorite}
-            onRemoveFavorite={onRemoveFavorite}
-            isFavorite={favorites.some(
-              (fav) => fav.id === user.id
-            )}
+            favoriteMode="add"
+            isFavorite={isFavorite(user.id)}
+            onAddFavorite={addFavorite}
           />
         ))}
       </div>

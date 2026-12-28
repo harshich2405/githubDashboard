@@ -141,6 +141,12 @@ body {
   cursor: pointer;
 }
 
+.favorite-btn:disabled {
+  background-color: #6e7781;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
 .favorite-btn:hover {
   background-color: #0550ae;
 }
