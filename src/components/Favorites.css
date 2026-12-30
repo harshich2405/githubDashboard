@@ -23,3 +23,19 @@
     margin-top: 25px;
   }
 }
+
+.view-all-favorites {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 10px 18px;
+  background-color: #0969da;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.view-all-favorites:hover {
+  background-color: #0550ae;
+}

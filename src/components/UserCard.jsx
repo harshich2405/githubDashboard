@@ -24,7 +24,7 @@ function UserCard({
         View GitHub Profile
       </a>
 
-      {favoriteMode === "add" ? (
+      {favoriteMode === "add" && (
         <button
           type="button"
           className="favorite-btn"
@@ -33,7 +33,8 @@ function UserCard({
         >
           {isFavorite ? "Added to Favorites" : "Add to Favorites"}
         </button>
-      ) : (
+      )}
+      {favoriteMode === "remove" && (
         <button
           type="button"
           className="favorite-btn"
