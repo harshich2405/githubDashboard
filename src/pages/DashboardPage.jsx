@@ -2,6 +2,7 @@ import SearchBar from "../components/SearchBar";
 import UserCard from "../components/UserCard";
 import { useFavoritesContext } from "../context/FavoritesContext";
 import "./DashboardPage.css";
+import Favorites from "../components/Favorites";
 
 function DashboardPage({
   users,
@@ -61,6 +62,7 @@ function DashboardPage({
           )}
         </>
       )}
+      <Favorites preview={true} />
     </section>
   );
 }
