@@ -1,7 +1,39 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+const STORAGE_KEY = "githubFavorites";
 
 function useFavorites() {
-  const [favorites, setFavorites] = useState([]);
+  // Load saved favorites when state initializes
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const savedFavorites = localStorage.getItem(STORAGE_KEY);
+
+      if (!savedFavorites) {
+        return [];
+      }
+
+      const parsedFavorites = JSON.parse(savedFavorites);
+
+      return Array.isArray(parsedFavorites)
+        ? parsedFavorites
+        : [];
+    } catch (error) {
+      console.error("Failed to load favorites:", error);
+      return [];
+    }
+  });
+
+  // Save favorites whenever they change
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(favorites)
+      );
+    } catch (error) {
+      console.error("Failed to save favorites:", error);
+    }
+  }, [favorites]);
 
   // Add a user without duplicates
   function addFavorite(user) {
